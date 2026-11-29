@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HomeLedger: Household Budget Planner</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark">$</div>
+    <div>
+      <div class="brand-name">HomeLedger</div>
+      <div class="brand-sub">The household budget, kept in one place</div>
+    </div>
+  </div>
+  <nav class="nav" id="nav">
+    <a href="#dashboard" data-view="dashboard">Dashboard</a>
+    <a href="#transactions" data-view="transactions">Transactions</a>
+    <a href="#budgets" data-view="budgets">Budgets</a>
+    <a href="#bills" data-view="bills">Bills &amp; Goal</a>
+  </nav>
+</header>
+
+<main>
+  <section class="view" id="view-dashboard">
+    <h1>November 2026</h1>
+    <p class="lede">One month of household money: what came in, what went out, and
+      what is left. Add a transaction and every figure on this page moves.</p>
+    <div class="kpis" id="summary-cards"></div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h2>Spending by category</h2><span class="src">This month</span></div>
+        <canvas id="chart-donut" height="250"></canvas>
+        <div class="legend" id="donut-legend"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Budget watch</h2><a class="small-link" href="#budgets">Edit budgets</a></div>
+        <div id="watch-list"></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-head"><h2>Recent activity</h2><a class="small-link" href="#transactions">See all</a></div>
+      <div id="recent-list"></div>
+    </div>
+  </section>
+
+  <section class="view" id="view-transactions" hidden>
+    <h1>Transactions</h1>
+    <p class="lede">Every income and expense for the month. Add one, delete one,
+      or filter the list by category.</p>
+    <div class="card">
+      <div class="card-head"><h2>Add a transaction</h2></div>
+      <form id="tx-form" class="tx-form">
+        <label>Date <input type="date" id="tx-date" required value="2026-11-29"></label>
+        <label>Type
+          <select id="tx-type">
+            <option value="expense">Expense</option>
+            <option value="income">Income</option>
+          </select>
+        </label>
+        <label>Category <select id="tx-cat"></select></label>
+        <label>Amount ($) <input type="number" id="tx-amount" min="0.01" step="0.01" required placeholder="0.00"></label>
+        <label class="grow">Note <input type="text" id="tx-note" placeholder="What was it for?"></label>
+        <button type="submit" class="btn">Add</button>
+      </form>
+      <p class="form-msg" id="tx-msg" role="status"></p>
+    </div>
+    <div class="card">
+      <div class="tools">
+        <label>Filter
+          <select id="tx-filter"><option value="">All categories</option></select>
+        </label>
+        <span class="src" id="tx-count"></span>
+      </div>
+      <table>
+        <thead><tr><th>Date</th><th>Note</th><th>Category</th><th class="num">Amount</th><th></th></tr></thead>
+        <tbody id="tx-body"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="view" id="view-budgets" hidden>
+    <h1>Monthly budgets</h1>
+    <p class="lede">A limit per category. Bars turn amber at 80% and red when a
+      category goes over. Change a limit and the dashboard follows.</p>
+    <div id="budget-list"></div>
+  </section>
+
+  <section class="view" id="view-bills" hidden>
+    <h1>Bills &amp; savings goal</h1>
+    <p class="lede">Tick bills off as they are paid, and feed the emergency fund
+      whenever the month allows.</p>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-head"><h2>Due this month</h2><span class="src" id="bills-total"></span></div>
+        <div id="bill-list"></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><h2>Emergency fund</h2><span class="src">Goal $2,400</span></div>
+        <div class="goal-big" id="goal-figure"></div>
+        <div class="bar"><div class="bar-fill goal-fill" id="goal-bar"></div></div>
+        <p class="src" id="goal-note"></p>
+        <form id="goal-form" class="goal-form">
+          <label>Add contribution ($)
+            <input type="number" id="goal-amount" min="1" step="1" required placeholder="50">
+          </label>
+          <button type="submit" class="btn">Add to goal</button>
+        </form>
+        <p class="form-msg" id="goal-msg" role="status"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>HomeLedger keeps its figures in the page while you use it; nothing is sent
+    anywhere. A static site that runs fully offline from its own files, on a
+    desktop and on a phone.</p>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

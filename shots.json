@@ -1,0 +1,6 @@
+[
+  { "name": "1-dashboard.jpg", "query": "?view=dashboard" },
+  { "name": "2-transactions.jpg", "query": "?view=transactions" },
+  { "name": "3-budgets.jpg", "query": "?view=budgets" },
+  { "name": "4-phone.jpg", "query": "?view=dashboard", "viewport": "390x844" }
+]
